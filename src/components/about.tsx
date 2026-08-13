@@ -41,39 +41,39 @@ export default function About() {
         </div>
 
         {/* Lanyard/Clip (decorative) */}
-        <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-16 h-10 border-[4px] border-black bg-[#e5e5e5] rounded-t-full shadow-[4px_4px_0px_#000] z-10 flex justify-center pt-2">
-          <div className="w-6 h-2 bg-black rounded-full" />
+        <div className="absolute -top-5 left-1/2 -translate-x-1/2 w-12 h-8 border-[4px] border-black bg-[#e5e5e5] rounded-t-full shadow-[4px_4px_0px_#000] z-10 flex justify-center pt-1.5">
+          <div className="w-4 h-1.5 bg-black rounded-full" />
         </div>
         
         {/* The Card */}
-        <div className="relative w-64 md:w-72 bg-white border-[6px] border-black rounded-2xl shadow-[16px_16px_0px_#00E5FF] p-5 flex flex-col pointer-events-none">
+        <div className="relative w-48 md:w-56 bg-white border-[6px] border-black rounded-2xl shadow-[12px_12px_0px_#00E5FF] p-4 flex flex-col pointer-events-none">
           {/* Header */}
-          <div className="bg-black text-white font-bebas text-center py-2 text-3xl tracking-widest rounded-t-lg -mx-5 -mt-5 border-b-[6px] border-black">
+          <div className="bg-black text-white font-bebas text-center py-1.5 text-2xl tracking-widest rounded-t-lg -mx-4 -mt-4 border-b-[6px] border-black">
             CREATIVE ID
           </div>
           
           {/* Photo Area */}
-          <div className="mt-6 border-[4px] border-black aspect-square bg-[#FFE500] overflow-hidden flex items-center justify-center relative shadow-[inset_4px_4px_0px_rgba(0,0,0,0.1)]">
+          <div className="mt-4 border-[4px] border-black aspect-square bg-[#FFE500] overflow-hidden flex items-center justify-center relative shadow-[inset_4px_4px_0px_rgba(0,0,0,0.1)]">
             <img 
               src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
               alt="Trisha Profile" 
               className="w-full h-full object-cover grayscale"
             />
-            <div className="absolute top-2 right-2 bg-black text-white font-mono text-xs px-2 py-1 rotate-6">
+            <div className="absolute top-1.5 right-1.5 bg-black text-white font-mono text-[10px] px-1.5 py-0.5 rotate-6">
               VERIFIED
             </div>
           </div>
           
           {/* Details */}
-          <div className="mt-5 font-mono text-black">
-            <div className="text-sm font-bold border-b-2 border-black/20 pb-1">ID: #DESIGNER-01</div>
-            <div className="text-4xl font-bebas uppercase mt-3 leading-none">TRISHA</div>
-            <div className="text-sm font-bold uppercase mt-1 bg-[#A855F7] text-white px-2 py-1 inline-block border-[2px] border-black -rotate-2">
+          <div className="mt-4 font-mono text-black">
+            <div className="text-xs font-bold border-b-2 border-black/20 pb-1">ID: #DESIGNER-01</div>
+            <div className="text-3xl font-bebas uppercase mt-2 leading-none">TRISHA</div>
+            <div className="text-[10px] font-bold uppercase mt-1 bg-[#A855F7] text-white px-2 py-0.5 inline-block border-[2px] border-black -rotate-2">
               Lead Designer
             </div>
             
             {/* Barcode */}
-            <div className="mt-6 flex h-12 w-full gap-[3px] items-end justify-between px-1 opacity-80">
+            <div className="mt-4 flex h-8 w-full gap-[2px] items-end justify-between px-1 opacity-80">
               <div className="w-1 h-full bg-black"></div>
               <div className="w-3 h-full bg-black"></div>
               <div className="w-2 h-full bg-black"></div>
