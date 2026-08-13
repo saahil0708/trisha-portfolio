@@ -44,6 +44,18 @@ export default function About() {
         <div className="absolute -top-5 left-1/2 -translate-x-1/2 w-12 h-8 border-[4px] border-black bg-[#e5e5e5] rounded-t-full shadow-[4px_4px_0px_#000] z-10 flex justify-center pt-1.5">
           <div className="w-4 h-1.5 bg-black rounded-full" />
         </div>
+
+        {/* DRAG ME Hint */}
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.5 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 2, duration: 0.5, type: "spring" }}
+          className="absolute -right-24 top-16 rotate-12 z-50 pointer-events-none flex items-center gap-1"
+        >
+          <div className="bg-[#FF4D4D] border-[3px] border-black text-white font-bebas text-xl px-3 py-1 shadow-[4px_4px_0px_#000] -rotate-6">
+            DRAG ME!
+          </div>
+        </motion.div>
         
         {/* The Card */}
         <div className="relative w-48 md:w-56 bg-white border-[6px] border-black rounded-2xl shadow-[12px_12px_0px_#00E5FF] p-4 flex flex-col pointer-events-none">
