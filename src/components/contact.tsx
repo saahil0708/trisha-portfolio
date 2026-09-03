@@ -1,6 +1,55 @@
+import { useState, useRef } from "react"
+import emailjs from "@emailjs/browser"
 import { FadeIn } from "@/animations/fade_in"
 
 const Contact = () => {
+  const formRef = useRef<HTMLFormElement>(null)
+  const [loading, setLoading] = useState(false)
+  const [status, setStatus] = useState<{ type: "idle" | "success" | "error"; message?: string }>({
+    type: "idle",
+  })
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+
+    if (!serviceId || !templateId || !publicKey) {
+      setStatus({
+        type: "error",
+        message: "EmailJS is not configured. Please add your credentials in .env file.",
+      })
+      return
+    }
+
+    if (!formRef.current) return
+
+    setLoading(true)
+    setStatus({ type: "idle" })
+
+    try {
+      await emailjs.sendForm(serviceId, templateId, formRef.current, {
+        publicKey: publicKey,
+      })
+
+      setStatus({
+        type: "success",
+        message: "MESSAGE SENT! I'll get back to you ASAP! 🚀",
+      })
+      formRef.current.reset()
+    } catch (error) {
+      console.error("EmailJS Error:", error)
+      setStatus({
+        type: "error",
+        message: "Failed to send message. Please try again or email me directly!",
+      })
+    } finally {
+      setLoading(false)
+    }
+  }
+
   return (
     <section id="contact" className="relative py-32 bg-[#00E5FF] flex flex-col items-center justify-center z-20 w-full overflow-hidden border-t-[4px] border-black">
       {/* Background Graphic */}
@@ -23,7 +72,7 @@ const Contact = () => {
         </FadeIn>
 
         <FadeIn delay={0.4} direction="up" className="w-full relative z-20">
-          <form className="bg-white border-[4px] border-black p-6 md:p-12 shadow-[16px_16px_0px_#FF4D4D] relative" onSubmit={(e) => e.preventDefault()}>
+          <form ref={formRef} className="bg-white border-[4px] border-black p-6 md:p-12 shadow-[16px_16px_0px_#FF4D4D] relative" onSubmit={handleSubmit}>
             <div className="flex flex-col gap-6 md:gap-8">
 
               <div className="flex flex-col md:flex-row gap-6 md:gap-8">
@@ -32,6 +81,8 @@ const Contact = () => {
                   <input
                     type="text"
                     id="name"
+                    name="user_name"
+                    required
                     placeholder="Bruce Wayne"
                     className="w-full bg-[#f4f4f4] border-[3px] border-black p-4 font-flexa font-medium text-lg focus:outline-none focus:bg-[#FFE500] focus:shadow-[6px_6px_0px_#000] transition-all"
                   />
@@ -41,6 +92,8 @@ const Contact = () => {
                   <input
                     type="email"
                     id="email"
+                    name="user_email"
+                    required
                     placeholder="bruce@wayne.com"
                     className="w-full bg-[#f4f4f4] border-[3px] border-black p-4 font-flexa font-medium text-lg focus:outline-none focus:bg-[#00E676] focus:shadow-[6px_6px_0px_#000] transition-all"
                   />
@@ -51,17 +104,36 @@ const Contact = () => {
                 <label htmlFor="message" className="font-bebas text-2xl md:text-3xl text-black">The Master Plan</label>
                 <textarea
                   id="message"
+                  name="message"
+                  required
                   rows={5}
                   placeholder="So, here's the deal..."
                   className="w-full bg-[#f4f4f4] border-[3px] border-black p-4 font-flexa font-medium text-lg focus:outline-none focus:bg-[#C499FF] focus:shadow-[6px_6px_0px_#000] transition-all resize-none"
                 />
               </div>
 
+              {status.type === "success" && (
+                <div className="bg-[#00E676] border-[3px] border-black p-4 shadow-[6px_6px_0px_#000] font-syne font-bold text-black text-center text-lg">
+                  {status.message}
+                </div>
+              )}
+
+              {status.type === "error" && (
+                <div className="bg-[#FF4D4D] text-white border-[3px] border-black p-4 shadow-[6px_6px_0px_#000] font-syne font-bold text-center text-lg">
+                  {status.message}
+                </div>
+              )}
+
               <button
                 type="submit"
-                className="w-full bg-black text-white font-bebas text-4xl md:text-5xl py-4 md:py-6 mt-4 border-[4px] border-black shadow-[8px_8px_0px_#00E676] hover:bg-[#FFE500] hover:text-black hover:shadow-[12px_12px_0px_#FF4D4D] hover:-translate-y-2 hover:rotate-1 transition-all duration-300"
+                disabled={loading}
+                className={`w-full bg-black text-white font-bebas text-4xl md:text-5xl py-4 md:py-6 mt-4 border-[4px] border-black shadow-[8px_8px_0px_#00E676] transition-all duration-300 ${
+                  loading
+                    ? "opacity-60 cursor-not-allowed"
+                    : "hover:bg-[#FFE500] hover:text-black hover:shadow-[12px_12px_0px_#FF4D4D] hover:-translate-y-2 hover:rotate-1"
+                }`}
               >
-                SEND IT!
+                {loading ? "SENDING..." : "SEND IT!"}
               </button>
             </div>
           </form>
@@ -72,3 +144,4 @@ const Contact = () => {
 }
 
 export default Contact
+
